@@ -1,0 +1,1018 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>hit the gas. — Seoul Street Goods</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<script src="./image-slot.js"></script>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#fff;color:#000;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#000;text-decoration:none}a:hover{color:#E5322D}
+button,input,select{font-family:inherit}
+input:focus,select:focus{outline:1px solid #000;outline-offset:-1px}
+image-slot[data-tile]:not([data-filled])::part(empty),image-slot[data-tile]:not([data-filled])::part(ring),image-slot[data-tile]::part(frame){background:transparent}
+image-slot[data-tile]:not([data-filled])::part(empty),image-slot[data-tile]:not([data-filled])::part(ring){opacity:0}
+</style>
+</helmet>
+<sc-if value="{{ is.home }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Home" style="min-height:100vh;display:flex;flex-direction:column;background:#fff">
+<div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:clamp(40px,8vh,96px) 16px clamp(28px,5vh,56px)">
+<button onClick="{{ homeReset }}" style="background:#000;border:none;padding:6px 12px 8px;cursor:pointer;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.07em;color:#fff;line-height:1"><span style="word-spacing:-.03em">hit the gas</span><span style="display:inline-block;width:.19em;height:.19em;border-radius:50%;background:#E5322D;margin-left:.05em"></span></button>
+<span style="font-family:'Courier New',Courier,monospace;font-size:13px;color:#000;font-variant-numeric:tabular-nums">{{ clock }}</span>
+</div>
+<sc-if value="{{ noPick }}" hint-placeholder-val="{{ true }}">
+<div style="width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(12px,4vw,64px)">
+<div style="display:flex;gap:3px;height:clamp(340px,56vh,640px);overflow-x:auto;padding-bottom:10px;scrollbar-color:#BDBDBD transparent">
+<sc-for list="{{ slices }}" as="s" hint-placeholder-count="16">
+<div onClick="{{ s.go }}" onMouseEnter="{{ s.enter }}" onMouseLeave="{{ s.leave }}" title="{{ s.label }}" style="position:relative;flex:1 1 0;min-width:42px;overflow:hidden;cursor:pointer;background:#EBEAE8;transition:flex-grow .4s cubic-bezier(.2,.7,.2,1)" style-hover="flex-grow:5">
+<img src="{{ s.src }}" alt="{{ s.label }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block">
+<sc-if value="{{ s.isNew }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:0;right:0;background:rgba(120,120,120,.75);color:#fff;font-family:'Courier New',Courier,monospace;font-size:11px;padding:1px 5px">new</span></sc-if>
+</div>
+</sc-for>
+</div>
+<div style="font-family:'Courier New',Courier,monospace;font-size:13px;color:#000;padding-top:14px;min-height:34px;text-align:center">{{ caption }}</div>
+</div>
+</sc-if>
+<sc-if value="{{ tourOpen }}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;max-width:820px;margin:0 auto;padding:0 clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:18px;font-family:'Courier New',Courier,monospace;color:#000">
+<div style="display:flex;flex-direction:column;gap:4px;align-items:center;text-align:center">
+<span style="font-size:17px;font-weight:700">hit the road — seoul tour 2026</span>
+<span style="font-family:Pretendard,sans-serif;font-size:12px;color:#666;word-break:keep-all">성수에서 남산까지, 하루 만에 도는 서울 스트릿 코스 6곳. 코스마다 함께 챙기면 좋은 아이템을 골라뒀습니다.</span>
+</div>
+<div style="display:flex;flex-direction:column;border-top:1px solid #000">
+<sc-for list="{{ tour }}" as="t" hint-placeholder-count="6">
+<div style="display:flex;flex-wrap:wrap;gap:14px 20px;align-items:flex-start;padding:16px 0;border-bottom:1px solid #E2E2E2;font-size:13px">
+<div style="flex:1 1 220px;max-width:300px;position:relative;aspect-ratio:4/3;background:#EBEAE8">
+<img src="{{ t.photo }}" alt="{{ t.place }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block">
+</div>
+<div style="flex:1 1 260px;min-width:0;display:flex;flex-direction:column;gap:8px">
+<div style="display:flex;justify-content:space-between;gap:12px;align-items:baseline"><b>{{ t.day }}</b><span>{{ t.place }}</span></div>
+<span style="font-family:Pretendard,sans-serif;font-size:12px;line-height:1.65;color:#444;word-break:keep-all;text-wrap:pretty">{{ t.note }}</span>
+<button onClick="{{ t.go }}" style="align-self:flex-start;display:flex;align-items:center;gap:8px;background:none;border:none;padding:0;cursor:pointer;font:inherit;font-size:12px;color:#000;text-align:left" style-hover="color:#E5322D"><img src="{{ t.src }}" alt="" style="width:40px;height:40px;object-fit:contain;background:#EBEAE8;display:block">+ {{ t.item }}</button>
+</div>
+</div>
+</sc-for>
+</div>
+<span style="font-family:Pretendard,sans-serif;font-size:11px;color:#888;text-align:center;word-break:keep-all">여행 사진에 #hitthegas 태그를 달면 매달 한 분께 기프트 박스를 보내드립니다<br><span style="font-size:10px;color:#AAA">photos: Wikimedia Commons (CC BY / CC BY-SA / CC0)</span></span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:380px;align-self:center">
+<button onClick="{{ goShop }}" style="height:30px;border:none;background:#000;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#E5322D">shop travel goods</button>
+<button onClick="{{ homeReset }}" style="height:30px;border:none;background:#A6A6A6;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#000">keep shopping</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ gameOpen }}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;max-width:520px;margin:0 auto;padding:0 16px;display:flex;flex-direction:column;align-items:center;gap:16px;font-family:'Courier New',Courier,monospace;color:#000">
+<div style="display:flex;justify-content:space-between;width:100%;max-width:min(100%,52vh);font-size:13px;white-space:nowrap"><span>score <b>{{ g.score }}</b></span><span>time <b>{{ g.time }}</b>s</span><span>best <b>{{ g.best }}</b></span></div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(8px,2vw,14px);width:100%;max-width:min(100%,52vh);padding-top:clamp(40px,8vh,80px)">
+<sc-for list="{{ g.holes }}" as="hl" hint-placeholder-count="9">
+<button onPointerDown="{{ hl.hit }}" style="position:relative;aspect-ratio:1;border:none;background:transparent;cursor:crosshair;overflow:visible;touch-action:manipulation;padding:0;-webkit-tap-highlight-color:transparent">
+<div style="position:absolute;left:9%;right:9%;top:60%;height:28%;border-radius:50%;background:radial-gradient(ellipse at 50% 38%,#000 0%,#111 55%,#2a2a2a 100%);box-shadow:inset 0 6px 10px rgba(0,0,0,.9);border:4px solid {{ hl.rim }};transition:border-color .15s"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:74%;clip-path:inset(-300% -60% 0 -60%);pointer-events:none">
+<img src="products/star.png" alt="" draggable="false" style="position:absolute;left:12%;bottom:-2%;width:76%;height:76%;object-fit:contain;transform:{{ hl.tf }};transform-origin:50% 100%;transition:{{ hl.tr }};pointer-events:none;user-select:none;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))">
+</div>
+<div style="position:absolute;left:9%;right:9%;top:60%;height:28%;border-radius:50%;border:4px solid {{ hl.rim }};border-top-color:transparent;pointer-events:none;transition:border-color .15s"></div>
+<span style="position:absolute;left:0;right:0;top:12%;text-align:center;font-family:'Courier New',monospace;font-weight:700;font-size:clamp(14px,2.4vw,20px);color:#E5322D;opacity:{{ hl.plusOp }};transform:{{ hl.plusTf }};transition:opacity .35s,transform .35s;pointer-events:none">+1</span>
+</button>
+</sc-for>
+</div>
+<span style="font-family:Pretendard,sans-serif;font-size:13px;min-height:18px;text-align:center;word-break:keep-all">{{ g.msg }}</span>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:380px">
+<button onClick="{{ g.start }}" style="height:30px;border:none;background:#000;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#E5322D">{{ g.startLabel }}</button>
+<button onClick="{{ homeReset }}" style="height:30px;border:none;background:#A6A6A6;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#000">keep shopping</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ hasPick }}" hint-placeholder-val="{{ false }}">
+<div style="width:100%;max-width:1000px;margin:0 auto;padding:clamp(8px,3vh,40px) clamp(16px,3vw,32px) 0;display:flex;flex-wrap:wrap;gap:clamp(20px,3vw,40px);align-items:center;justify-content:center;font-family:'Courier New',Courier,monospace;color:#000">
+<div style="flex:1 1 340px;max-width:min(440px,58vh);aspect-ratio:1;position:relative;background:#EBEAE8">
+<img src="{{ hp.src }}" alt="{{ hp.name }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block">
+</div>
+<div style="flex:1 1 280px;max-width:380px;display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;flex-direction:column;gap:3px">
+<span style="font-size:17px;letter-spacing:.02em">{{ hp.title }}</span>
+<b style="font-size:12px">{{ hp.color }}</b>
+</div>
+<p style="margin:0;font-size:12px;line-height:1.5;text-wrap:pretty">{{ hp.desc }}</p>
+<div style="display:grid;grid-template-columns:repeat(4,56px);gap:6px">
+<sc-for list="{{ hp.thumbs }}" as="t" hint-placeholder-count="3">
+<button onClick="{{ t.pick }}" title="{{ t.name }}" style="width:56px;height:56px;padding:3px;border:1px solid {{ t.bd }};background:#fff;cursor:pointer"><img src="{{ t.src }}" alt="{{ t.name }}" style="width:100%;height:100%;object-fit:contain;display:block"></button>
+</sc-for>
+</div>
+<sc-if value="{{ hp.hasSizes }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;font-size:12px">
+<span style="margin-right:4px">size</span>
+<sc-for list="{{ hp.sizes }}" as="o" hint-placeholder-count="4">
+<button onClick="{{ o.pick }}" style="min-width:34px;height:26px;padding:0 8px;border:1px solid {{ o.bd }};background:#fff;color:#000;font:inherit;cursor:pointer">{{ o.label }}</button>
+</sc-for>
+</div>
+</sc-if>
+<span style="font-size:16px">{{ hp.priceTxt }}</span>
+<button onClick="{{ hp.next }}" style="align-self:center;background:none;border:none;padding:0;cursor:pointer;font:inherit;font-size:12px;color:#000" style-hover="text-decoration:underline">{{ hp.nextLabel }} ›</button>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+<button onClick="{{ hp.add }}" style="height:28px;border:none;background:#000;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#E5322D">add to cart</button>
+<button onClick="{{ hp.back }}" style="height:28px;border:none;background:#A6A6A6;color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#000">keep shopping</button>
+</div>
+</div>
+</div>
+</sc-if>
+<div style="flex:1;min-height:96px"></div>
+<nav style="position:sticky;bottom:0;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px 28px;flex-wrap:wrap;padding:16px clamp(16px,3vw,40px) 20px;font-family:'Courier New',Courier,monospace;font-size:14px">
+<div style="display:flex;gap:22px;align-items:baseline">
+<span style="font-weight:700">shop</span>
+<button onClick="{{ goShop }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#666" style-hover="color:#000">view all</button>
+</div>
+<div style="display:flex;gap:6px 22px;flex-wrap:wrap;align-items:baseline">
+<span style="color:#666">krw (₩)</span>
+<button onClick="{{ goLookbook }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#666" style-hover="color:#000">fall/winter 2026 lookbook</button>
+<button onClick="{{ goCollab }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#666" style-hover="color:#000">collab</button>
+<button onClick="{{ goNews }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#666" style-hover="color:#000">news</button>
+<button onClick="{{ goAbout }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#666" style-hover="color:#000">about</button>
+<button onClick="{{ goFaq }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#666" style-hover="color:#000">faq</button>
+<button onClick="{{ goAccount }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#666" style-hover="color:#000">{{ accountLower }}</button>
+<button onClick="{{ openGame }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#666" style-hover="color:#000">game</button>
+<button onClick="{{ openTour }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#666" style-hover="color:#000">tour</button>
+<button onClick="{{ goCart }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#000;font-weight:700" style-hover="color:#E5322D">cart ({{ cartCount }})</button>
+</div>
+</nav>
+</div>
+</sc-if>
+<sc-if value="{{ notHome }}" hint-placeholder-val="{{ false }}">
+
+<div style="min-height:100vh;display:flex;flex-direction:column">
+
+<sc-if value="{{ showTicker }}" hint-placeholder-val="{{ true }}">
+<div style="background:#000;color:#fff;font-size:11px;letter-spacing:.04em;padding:7px 16px;display:flex;justify-content:center;gap:6px 18px;flex-wrap:wrap;text-align:center">
+<span style="white-space:nowrap">₩70,000 이상 무료배송</span><span style="white-space:nowrap">DROP 02 “NIGHT SHIFT” — 12.12 FRI 20:00</span>
+</div>
+</sc-if>
+
+<header style="position:sticky;top:0;z-index:50;background:rgba(255,255,255,.96);backdrop-filter:blur(8px)">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:16px;height:52px;padding:0 clamp(16px,3vw,32px)">
+<button onClick="{{ goHome }}" style="background:none;border:none;padding:0;cursor:pointer;font-size:21px;font-weight:800;letter-spacing:-.07em;color:#000;line-height:1"><span style="word-spacing:-.03em">hit the gas</span><span style="display:inline-block;width:.19em;height:.19em;border-radius:50%;background:#E5322D;margin-left:.05em"></span></button>
+<div style="display:flex;align-items:center;gap:18px;font-size:12px;font-weight:600;letter-spacing:.04em;white-space:nowrap;flex-shrink:0">
+<button onClick="{{ goAccount }}" style="background:none;border:none;padding:6px 0;cursor:pointer;color:#000;font:inherit;letter-spacing:inherit" style-hover="color:#E5322D">{{ accountLabel }}</button>
+<button onClick="{{ goCart }}" style="background:none;border:none;padding:6px 0;cursor:pointer;color:#000;font:inherit;letter-spacing:inherit" style-hover="color:#E5322D">CART ({{ cartCount }})</button>
+</div>
+</div>
+<nav style="display:flex;gap:clamp(18px,2.4vw,30px);padding:0 clamp(16px,3vw,32px);height:36px;align-items:center;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #EDEDED">
+<sc-for list="{{ nav }}" as="n" hint-placeholder-count="6">
+<button onClick="{{ n.go }}" style="background:none;border:none;padding:0;cursor:pointer;font-size:12px;font-weight:600;letter-spacing:.04em;color:{{ n.color }};text-decoration:{{ n.ul }};text-underline-offset:4px;white-space:nowrap;flex-shrink:0" style-hover="color:#000">{{ n.label }}</button>
+</sc-for>
+</nav>
+</header>
+
+<main style="flex:1">
+
+<sc-if value="{{ shopLike }}" hint-placeholder-val="{{ true }}">
+<div data-screen-label="Shop" style="padding:16px clamp(12px,2.4vw,28px) clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:18px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px 20px;flex-wrap:wrap;font-size:11px;letter-spacing:.02em">
+<button onClick="{{ goNews }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;color:#000;text-align:left" style-hover="color:#E5322D"><b style="color:#E5322D">●</b> DROP 02 “NIGHT SHIFT” — 12.12 FRI 20:00 KST · <span style="font-variant-numeric:tabular-nums">{{ countdownTxt }}</span></button>
+<select value="{{ sort }}" onChange="{{ setSort }}" style="height:24px;border:none;background:transparent;font-size:11px;font-weight:600;cursor:pointer;padding:0">
+<option value="new">NEW</option><option value="low">PRICE LOW</option><option value="high">PRICE HIGH</option><option value="name">A–Z</option>
+</select>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:20px clamp(16px,2.4vw,36px);align-items:flex-start">
+<aside style="flex:1 1 150px;position:sticky;top:104px;display:flex;flex-wrap:wrap;gap:2px 12px">
+<sc-for list="{{ shop.chips }}" as="c" hint-placeholder-count="9">
+<button onClick="{{ c.go }}" style="flex:1 1 120px;display:flex;justify-content:space-between;gap:8px;background:none;border:none;padding:5px 0;cursor:pointer;font-size:12px;font-weight:600;color:{{ c.tc }};text-decoration:{{ c.ul }};text-underline-offset:3px;text-align:left;white-space:nowrap" style-hover="color:#000"><span>{{ c.en }}</span><span style="font-weight:400">{{ c.count }}</span></button>
+</sc-for>
+</aside>
+<div style="flex:999 1 480px;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:30px 12px">
+<sc-for list="{{ shop.items }}" as="p" hint-placeholder-count="24">
+<div style="display:flex;flex-direction:column;gap:6px;min-width:0">
+<div onClick="{{ p.go }}" style="position:relative;aspect-ratio:1;background:#EBEAE8;cursor:pointer;overflow:hidden" style-hover="outline:1px solid #000;outline-offset:-1px">
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;pointer-events:none"><span style="font-size:clamp(13px,1.25vw,17px);font-weight:800;letter-spacing:-.065em;color:#000">{{ p.glyph }}<span style="color:#E5322D">.</span></span><span style="font-size:9px;letter-spacing:.08em;color:#A0A0A0">{{ p.code }}</span></div><image-slot data-tile="1" id="{{ p.slot }}" src="{{ p.src }}" fit="contain" shape="rect" placeholder="{{ p.code }}" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></image-slot>
+<sc-if value="{{ p.hasTag }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;top:5px;left:6px;font-size:9px;font-weight:700;letter-spacing:.06em;color:{{ p.tagBg }}">{{ p.tag }}</span></sc-if>
+
+</div>
+<sc-if value="{{ showNames }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:2px;min-width:0"><span onClick="{{ p.go }}" style="font-size:11px;font-weight:600;line-height:1.3;cursor:pointer">{{ p.name }}</span><div style="display:flex;justify-content:space-between;gap:6px"><span style="font-size:11px;color:#8A8A8A">{{ p.priceTxt }}</span><sc-if value="{{ quickAdd }}" hint-placeholder-val="{{ true }}"><button onClick="{{ p.quick }}" style="background:none;border:none;padding:0;font-size:11px;font-weight:600;color:#000;cursor:pointer;white-space:nowrap" style-hover="color:#E5322D">+ ADD</button></sc-if></div></div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.product }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Product" style="display:flex;flex-direction:column;gap:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px)">
+<div style="display:flex;flex-wrap:wrap;align-items:flex-start">
+<div style="flex:1 1 560px;min-width:0;display:flex;flex-direction:column;gap:2px">
+<div style="position:relative;aspect-ratio:1;background:#EBEAE8"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;pointer-events:none"><span style="font-size:clamp(28px,4vw,52px);font-weight:800;letter-spacing:-.065em;color:#000">{{ pd.glyph }}<span style="color:#E5322D">.</span></span><span style="font-size:11px;letter-spacing:.08em;color:#A0A0A0">{{ pd.code }}</span></div><image-slot data-tile="1" id="{{ pd.slot }}" src="{{ pd.src }}" fit="contain" shape="rect" placeholder="{{ pd.code }}"></image-slot></div>
+</div>
+<div style="flex:1 1 340px;position:sticky;top:100px;padding:clamp(24px,3vw,48px) clamp(16px,3vw,48px);display:flex;flex-direction:column;gap:24px;max-width:560px">
+<div style="display:flex;gap:6px;font-size:11px;letter-spacing:.04em;color:#8A8A8A;flex-wrap:wrap">
+<button onClick="{{ goShop }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;color:inherit" style-hover="color:#000">SHOP</button><span>/</span>
+<button onClick="{{ pd.goCat }}" style="background:none;border:none;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;color:inherit" style-hover="color:#000">{{ pd.catEn }}</button>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<sc-if value="{{ pd.hasTag }}" hint-placeholder-val="{{ false }}"><span style="font-size:10px;font-weight:700;letter-spacing:.06em;color:{{ pd.tagBg }}">{{ pd.tag }}</span></sc-if>
+<h1 style="margin:0;font-size:18px;font-weight:700;letter-spacing:-.01em">{{ pd.name }}</h1>
+<span style="font-size:13px;color:#8A8A8A">{{ pd.ko }}</span>
+<span style="font-size:15px;font-weight:600;margin-top:6px">{{ pd.priceTxt }}</span>
+</div>
+<p style="margin:0;font-size:13px;line-height:1.75;color:#333;text-wrap:pretty">{{ pd.desc }}</p>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;font-weight:600;letter-spacing:.04em">COLOR — {{ pd.color }}</span>
+<div style="display:flex;gap:4px;flex-wrap:wrap">
+<sc-for list="{{ pd.colors }}" as="o" hint-placeholder-count="3">
+<button onClick="{{ o.pick }}" style="height:34px;padding:0 12px;border:1px solid {{ o.bd }};background:#fff;color:#000;font-size:12px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:8px">
+<span style="font-size:11px;font-weight:600;letter-spacing:.04em">{{ pd.sizeLabel }} — {{ pd.size }}</span>
+<div style="display:flex;gap:4px;flex-wrap:wrap">
+<sc-for list="{{ pd.sizes }}" as="o" hint-placeholder-count="4">
+<button onClick="{{ o.pick }}" style="min-width:44px;height:34px;padding:0 12px;border:1px solid {{ o.bd }};background:#fff;color:#000;font-size:12px;font-weight:600;cursor:pointer">{{ o.label }}</button>
+</sc-for>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+<div style="display:flex;align-items:center;border:1px solid #D6D6D6">
+<button onClick="{{ pd.dec }}" style="width:34px;height:34px;border:none;background:none;font-size:15px;cursor:pointer">−</button>
+<span style="width:30px;text-align:center;font-size:13px;font-weight:600">{{ pd.qty }}</span>
+<button onClick="{{ pd.inc }}" style="width:34px;height:34px;border:none;background:none;font-size:15px;cursor:pointer">+</button>
+</div>
+<span style="font-size:15px;font-weight:700">{{ pd.totalTxt }}</span>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<button onClick="{{ pd.add }}" style="height:48px;border:none;background:#000;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer" style-hover="background:#E5322D">ADD TO CART</button>
+<button onClick="{{ pd.buy }}" style="height:48px;border:1px solid #000;background:#fff;color:#000;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer" style-hover="background:#000;color:#fff">BUY NOW</button>
+</div>
+<div style="display:flex;flex-direction:column;font-size:12px;line-height:1.7;color:#333;border-top:1px solid #EDEDED">
+<div style="display:grid;grid-template-columns:80px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #EDEDED"><span style="font-weight:700;color:#000">소재·사양</span><span>{{ pd.spec }}</span></div>
+<div style="display:grid;grid-template-columns:80px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #EDEDED"><span style="font-weight:700;color:#000">배송</span><span>평일 15시 이전 결제 시 당일 출고 · ₩70,000 이상 무료배송</span></div>
+<div style="display:grid;grid-template-columns:80px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #EDEDED"><span style="font-weight:700;color:#000">교환·반품</span><span>수령 후 7일 이내 미착용 상품에 한해 가능</span></div>
+</div>
+</div>
+</div>
+<div style="padding:0 clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:20px">
+<h2 style="margin:0;font-size:13px;font-weight:700;letter-spacing:.04em">YOU MAY ALSO LIKE</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:28px clamp(8px,1.2vw,16px)">
+<sc-for list="{{ pd.related }}" as="p" hint-placeholder-count="4">
+<div onClick="{{ p.go }}" style="display:flex;flex-direction:column;gap:10px;cursor:pointer;min-width:0">
+<div style="position:relative;aspect-ratio:1;background:#EBEAE8;overflow:hidden" style-hover="opacity:.88"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;pointer-events:none"><span style="font-size:clamp(13px,1.25vw,17px);font-weight:800;letter-spacing:-.065em;color:#000">{{ p.glyph }}<span style="color:#E5322D">.</span></span><span style="font-size:9px;letter-spacing:.08em;color:#A0A0A0">{{ p.code }}</span></div><image-slot data-tile="1" id="{{ p.slot }}" src="{{ p.src }}" fit="contain" shape="rect" placeholder="{{ p.code }}" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></image-slot></div>
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:12px;font-weight:600">{{ p.name }}</span><span style="font-size:12px;color:#8A8A8A">{{ p.priceTxt }}</span></div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.cart }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Cart" style="padding:clamp(28px,4vw,48px) clamp(16px,3vw,32px) clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:24px;max-width:1200px;width:100%;margin:0 auto">
+<h1 style="margin:0;font-size:13px;font-weight:700;letter-spacing:.04em">CART ({{ cartCount }})</h1>
+<sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="border-top:1px solid #000;padding:64px 0;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center">
+<span style="font-size:13px">장바구니가 비어 있습니다.</span>
+<button onClick="{{ goShop }}" style="height:44px;padding:0 28px;border:none;background:#000;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer" style-hover="background:#E5322D">CONTINUE SHOPPING</button>
+</div>
+</sc-if>
+<sc-if value="{{ cartHas }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:clamp(24px,4vw,56px);flex-wrap:wrap;align-items:flex-start">
+<div style="flex:1 1 520px;min-width:0;border-top:1px solid #000">
+<sc-for list="{{ cartItems }}" as="c" hint-placeholder-count="2">
+<div style="display:grid;grid-template-columns:96px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid #EDEDED">
+<div onClick="{{ c.go }}" style="position:relative;aspect-ratio:1;background:#EBEAE8;cursor:pointer"><div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;pointer-events:none"><span style="font-size:clamp(13px,1.25vw,17px);font-weight:800;letter-spacing:-.065em;color:#000">{{ c.glyph }}<span style="color:#E5322D">.</span></span><span style="font-size:9px;letter-spacing:.08em;color:#A0A0A0">{{ c.code }}</span></div><image-slot data-tile="1" id="{{ c.slot }}" src="{{ c.src }}" fit="contain" shape="rect" placeholder="{{ c.code }}" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></image-slot></div>
+<div style="display:flex;flex-direction:column;gap:8px;min-width:0">
+<div style="display:flex;justify-content:space-between;gap:12px">
+<div style="display:flex;flex-direction:column;gap:3px;min-width:0">
+<button onClick="{{ c.go }}" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;font-size:12px;font-weight:700;color:#000" style-hover="color:#E5322D">{{ c.name }}</button>
+<span style="font-size:12px;color:#8A8A8A">{{ c.opt }}</span>
+</div>
+<button onClick="{{ c.remove }}" style="background:none;border:none;padding:0;cursor:pointer;font-size:11px;color:#8A8A8A;align-self:flex-start;text-decoration:underline" style-hover="color:#E5322D">삭제</button>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:auto">
+<div style="display:flex;align-items:center;border:1px solid #D6D6D6">
+<button onClick="{{ c.dec }}" style="width:30px;height:30px;border:none;background:none;font-size:14px;cursor:pointer">−</button>
+<span style="width:28px;text-align:center;font-size:12px;font-weight:600">{{ c.qty }}</span>
+<button onClick="{{ c.inc }}" style="width:30px;height:30px;border:none;background:none;font-size:14px;cursor:pointer">+</button>
+</div>
+<span style="font-size:13px;font-weight:700">{{ c.lineTxt }}</span>
+</div>
+</div>
+</div>
+</sc-for>
+</div>
+<div style="flex:1 1 300px;max-width:420px;position:sticky;top:100px;border-top:1px solid #000;padding-top:16px;display:flex;flex-direction:column;gap:12px;font-size:13px">
+<div style="display:flex;justify-content:space-between"><span>상품 금액</span><span>{{ totals.subTxt }}</span></div>
+<div style="display:flex;justify-content:space-between"><span>배송비</span><span>{{ totals.shipTxt }}</span></div>
+<span style="font-size:11px;color:#8A8A8A">{{ totals.freeMsg }}</span>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #EDEDED;padding-top:12px;font-size:15px;font-weight:800"><span>합계</span><span>{{ totals.totalTxt }}</span></div>
+<button onClick="{{ goCheckout }}" style="height:48px;border:none;background:#000;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;margin-top:6px" style-hover="background:#E5322D">CHECKOUT</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.checkout }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Checkout" style="padding:clamp(28px,4vw,48px) clamp(16px,3vw,32px) clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:24px;max-width:1200px;width:100%;margin:0 auto">
+<h1 style="margin:0;font-size:13px;font-weight:700;letter-spacing:.04em">CHECKOUT</h1>
+<sc-if value="{{ cartEmpty }}" hint-placeholder-val="{{ false }}">
+<div style="border-top:1px solid #000;padding:64px 0;display:flex;flex-direction:column;align-items:center;gap:20px">
+<span style="font-size:13px">결제할 상품이 없습니다.</span>
+<button onClick="{{ goShop }}" style="height:44px;padding:0 28px;border:none;background:#000;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer">SHOP</button>
+</div>
+</sc-if>
+<sc-if value="{{ cartHas }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;gap:clamp(24px,4vw,56px);flex-wrap:wrap;align-items:flex-start">
+<div style="flex:1 1 520px;min-width:0;display:flex;flex-direction:column;gap:36px">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid #000;padding-top:14px"><span style="font-size:12px;font-weight:700;letter-spacing:.04em">01 주문자</span><span style="font-size:11px;color:#8A8A8A">{{ loginHint }}</span></div>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px">
+<input value="{{ form.name }}" onChange="{{ set.name }}" placeholder="이름" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:100%">
+<input value="{{ form.phone }}" onChange="{{ set.phone }}" inputmode="numeric" placeholder="연락처 010-0000-0000" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:100%">
+</div>
+<input value="{{ form.email }}" onChange="{{ set.email }}" type="email" placeholder="이메일 (주문 확인용)" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:100%">
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.04em;border-top:1px solid #000;padding-top:14px">02 배송지</span>
+<div style="display:flex;gap:8px">
+<input value="{{ form.zip }}" onChange="{{ set.zip }}" placeholder="우편번호" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:130px;flex-shrink:0">
+<button onClick="{{ findAddr }}" style="height:44px;padding:0 16px;border:1px solid #000;background:#fff;font-size:12px;font-weight:700;cursor:pointer;color:#000;white-space:nowrap;flex-shrink:0" style-hover="background:#000;color:#fff">주소 검색</button>
+</div>
+<input value="{{ form.addr1 }}" onChange="{{ set.addr1 }}" placeholder="기본 주소" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:100%">
+<input value="{{ form.addr2 }}" onChange="{{ set.addr2 }}" placeholder="상세 주소" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:100%">
+<select value="{{ form.memo }}" onChange="{{ set.memo }}" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 10px;font-size:13px;border-radius:0;width:100%">
+<option value="">배송 메모 (선택)</option><option>문 앞에 놓아 주세요</option><option>경비실에 맡겨 주세요</option><option>배송 전 연락 부탁드립니다</option><option>택배함에 넣어 주세요</option>
+</select>
+</div>
+<div style="display:flex;flex-direction:column;gap:10px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.04em;border-top:1px solid #000;padding-top:14px">03 결제 수단</span>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:4px">
+<sc-for list="{{ methods }}" as="m" hint-placeholder-count="5">
+<button onClick="{{ m.pick }}" style="height:48px;border:1px solid {{ m.bd }};background:#fff;color:#000;font-size:12px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"><span style="width:7px;height:7px;border-radius:50%;background:{{ m.dot }}"></span>{{ m.label }}</button>
+</sc-for>
+</div>
+<sc-if value="{{ mIs.card }}" hint-placeholder-val="{{ true }}">
+<div style="display:flex;flex-direction:column;gap:8px;padding:16px;background:#F6F6F6">
+<input value="{{ form.cardNo }}" onChange="{{ set.cardNo }}" inputmode="numeric" placeholder="카드 번호 0000 0000 0000 0000" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:100%;font-variant-numeric:tabular-nums">
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">
+<input value="{{ form.cardExp }}" onChange="{{ set.cardExp }}" inputmode="numeric" placeholder="MM/YY" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:100%">
+<input value="{{ form.cardCvc }}" onChange="{{ set.cardCvc }}" inputmode="numeric" type="password" placeholder="CVC" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:100%">
+<select value="{{ form.install }}" onChange="{{ set.install }}" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 8px;font-size:13px;border-radius:0;width:100%"><option>일시불</option><option>2개월</option><option>3개월 (무이자)</option><option>6개월</option></select>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ mIs.easy }}" hint-placeholder-val="{{ false }}">
+<div style="padding:16px;background:#F6F6F6;font-size:12px;line-height:1.6">결제하기를 누르면 <b>{{ methodLabel }}</b> 승인 창이 열립니다.</div>
+</sc-if>
+<sc-if value="{{ mIs.bank }}" hint-placeholder-val="{{ false }}">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:8px;padding:16px;background:#F6F6F6">
+<div style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;display:flex;align-items:center;gap:8px"><b>토스뱅크</b><span>1002-7462-4299</span></div>
+<input value="{{ form.depositor }}" onChange="{{ set.depositor }}" placeholder="입금자명" style="height:44px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:100%">
+<span style="grid-column:1 / -1;font-size:11px;color:#8A8A8A">주문 후 24시간 이내 미입금 시 자동 취소됩니다.</span>
+</div>
+</sc-if>
+</div>
+</div>
+<div style="flex:1 1 300px;max-width:420px;position:sticky;top:100px;border-top:1px solid #000;padding-top:14px;display:flex;flex-direction:column;gap:12px;font-size:13px">
+<span style="font-size:12px;font-weight:700;letter-spacing:.04em">ORDER ({{ cartCount }})</span>
+<sc-for list="{{ cartItems }}" as="c" hint-placeholder-count="2">
+<div style="display:flex;justify-content:space-between;gap:12px;font-size:12px"><span style="min-width:0">{{ c.name }}<br><span style="color:#8A8A8A">{{ c.opt }} × {{ c.qty }}</span></span><span style="white-space:nowrap">{{ c.lineTxt }}</span></div>
+</sc-for>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #EDEDED;padding-top:12px"><span>상품 금액</span><span>{{ totals.subTxt }}</span></div>
+<div style="display:flex;justify-content:space-between"><span>배송비</span><span>{{ totals.shipTxt }}</span></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #EDEDED;padding-top:12px;font-size:15px;font-weight:800"><span>최종 결제 금액</span><span>{{ totals.totalTxt }}</span></div>
+<label style="display:flex;gap:8px;align-items:flex-start;font-size:11px;line-height:1.5;cursor:pointer;color:#333"><input type="checkbox" checked="{{ form.agree }}" onChange="{{ set.agree }}" style="width:16px;height:16px;margin:0;accent-color:#000;flex-shrink:0">주문 정보 및 결제 대행 서비스 이용약관을 확인했으며 결제에 동의합니다.</label>
+<sc-if value="{{ hasErrors }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;flex-direction:column;gap:3px;font-size:12px;color:#D0261F">
+<sc-for list="{{ errors }}" as="e" hint-placeholder-count="1"><span>· {{ e }}</span></sc-for>
+</div>
+</sc-if>
+<button onClick="{{ pay }}" style="height:52px;border:none;background:#000;color:#fff;font-size:13px;font-weight:700;letter-spacing:.02em;cursor:pointer" style-hover="background:#E5322D">{{ totals.totalTxt }} 결제하기</button>
+</div>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.complete }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Order Complete" style="padding:clamp(48px,7vw,96px) clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:24px;max-width:720px;width:100%;margin:0 auto">
+<sc-if value="{{ hasDone }}" hint-placeholder-val="{{ true }}">
+<span style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#E5322D">{{ done.status }}</span>
+<h1 style="margin:0;font-size:clamp(22px,3vw,30px);font-weight:800;letter-spacing:-.03em">주문이 완료되었습니다.</h1>
+<p style="margin:0;font-size:13px;line-height:1.7;color:#333">{{ done.name }}님, 주문해 주셔서 감사합니다. 주문 내역은 마이페이지에서 확인하실 수 있습니다.</p>
+<div style="border-top:1px solid #000;display:flex;flex-direction:column;font-size:13px">
+<div style="display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #EDEDED"><span style="font-weight:700">주문번호</span><span>{{ done.no }}</span></div>
+<div style="display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #EDEDED"><span style="font-weight:700">상품</span><span>{{ done.itemsTxt }}</span></div>
+<div style="display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #EDEDED"><span style="font-weight:700">결제 수단</span><span>{{ done.method }}</span></div>
+<sc-if value="{{ done.isBank }}" hint-placeholder-val="{{ false }}"><div style="display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #EDEDED"><span style="font-weight:700">입금 계좌</span><span style="font-weight:700;color:#D0261F">{{ done.bank }}</span></div></sc-if>
+<div style="display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #EDEDED"><span style="font-weight:700">배송지</span><span>{{ done.addr }}</span></div>
+<div style="display:grid;grid-template-columns:100px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #000;font-size:15px;font-weight:800"><span>결제 금액</span><span>{{ done.totalTxt }}</span></div>
+</div>
+<div style="display:flex;gap:6px;flex-wrap:wrap">
+<button onClick="{{ goShop }}" style="height:44px;padding:0 24px;border:none;background:#000;color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em;cursor:pointer" style-hover="background:#E5322D">쇼핑 계속하기</button>
+<button onClick="{{ goAccount }}" style="height:44px;padding:0 24px;border:1px solid #000;background:#fff;color:#000;font-size:12px;font-weight:700;letter-spacing:.04em;cursor:pointer" style-hover="background:#000;color:#fff">주문 내역</button>
+</div>
+</sc-if>
+<sc-if value="{{ noDone }}" hint-placeholder-val="{{ false }}">
+<span style="font-size:13px">최근 주문 내역이 없습니다.</span>
+</sc-if>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.lookbook }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Lookbook" style="padding:20px clamp(16px,3vw,32px) clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 style="margin:0;font-size:13px;font-weight:700;letter-spacing:.04em">2026 FIRST COLLECTION LOOKBOOK</h1><span style="font-size:12px;color:#8A8A8A">상품명을 누르면 바로 구매할 수 있습니다</span></div>
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px clamp(6px,1.2vw,16px)">
+<sc-for list="{{ looks }}" as="l" hint-placeholder-count="8">
+<div style="display:flex;flex-direction:column;gap:10px">
+<div style="position:relative;aspect-ratio:1/2;background:#E6E6E6;overflow:hidden"><img src="{{ l.src }}" alt="{{ l.title }}" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block"></div>
+<div style="display:flex;gap:8px;align-items:baseline"><span style="font-size:11px;font-weight:700;letter-spacing:.06em">{{ l.no }}</span><span style="font-size:11px;font-weight:700;letter-spacing:.06em;color:#8A8A8A">{{ l.title }}</span></div>
+<sc-for list="{{ l.items }}" as="i" hint-placeholder-count="2">
+<button onClick="{{ i.go }}" style="display:flex;justify-content:space-between;gap:12px;background:none;border:none;padding:0;cursor:pointer;font-size:12px;color:#000;text-align:left" style-hover="color:#E5322D"><span>{{ i.name }}</span><span style="color:#8A8A8A">{{ i.priceTxt }}</span></button>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.collab }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Collab" style="min-height:60vh;display:flex;align-items:center;justify-content:center;padding:clamp(56px,10vw,140px) 16px">
+<span style="font-size:clamp(28px,5vw,56px);font-weight:800;letter-spacing:-.05em">COMING SOON</span>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.news }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Drops" style="padding:20px clamp(16px,3vw,32px) clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:48px;max-width:1000px;width:100%;margin:0 auto">
+<div style="display:flex;flex-direction:column">
+<h1 style="margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.04em">DROP SCHEDULE</h1>
+<sc-for list="{{ drops }}" as="d" hint-placeholder-count="4">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:6px 24px;align-items:baseline;padding:18px 0;border-top:1px solid #EDEDED">
+<span style="font-size:13px;font-weight:800">{{ d.date }}</span>
+<div style="display:flex;flex-direction:column;gap:4px;grid-column:span 2"><span style="font-size:13px;font-weight:700">{{ d.title }}</span><span style="font-size:12px;color:#8A8A8A">{{ d.desc }}</span></div>
+<span style="justify-self:start;font-size:10px;font-weight:700;letter-spacing:.06em;color:{{ d.sc }}">{{ d.status }}</span>
+</div>
+</sc-for>
+</div>
+<div style="display:flex;flex-direction:column">
+<h2 style="margin:0 0 14px;font-size:13px;font-weight:700;letter-spacing:.04em">NOTICE</h2>
+<sc-for list="{{ notices }}" as="n" hint-placeholder-count="3">
+<div style="display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid #EDEDED;font-size:13px;flex-wrap:wrap"><span>{{ n.t }}</span><span style="font-size:12px;color:#8A8A8A">{{ n.d }}</span></div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.about }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="About" style="display:flex;flex-direction:column">
+<div style="position:relative;height:clamp(360px,48vw,680px);background:#EFEFEF"><image-slot id="about-hero" shape="rect" placeholder="BRAND IMAGE"></image-slot></div>
+<section style="padding:clamp(48px,7vw,104px) clamp(16px,3vw,32px);display:flex;flex-direction:column;gap:28px;max-width:720px;width:100%;margin:0 auto">
+<span style="font-size:11px;font-weight:700;letter-spacing:.08em;color:#8A8A8A">ABOUT — EST. 2024 SEOUL</span>
+<h1 style="margin:0;font-size:clamp(22px,3vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.3">멈추지 않는 사람들을 위한 옷.</h1>
+<p style="margin:0;font-size:14px;line-height:1.85;color:#333;text-wrap:pretty">HIT THE GAS는 서울 언더그라운드 힙합 신에서 출발한 스트릿 굿즈 브랜드입니다. 공연장 뒤편, 녹음실의 새벽, 첫차를 기다리는 정류장까지 — 음악을 위해 달리는 사람들의 일상에 필요한 것들을 만듭니다. 화려한 장식 대신 좋은 원단과 정확한 핏, 그리고 하나의 점으로 이야기합니다.</p>
+<div style="display:flex;flex-direction:column;border-top:1px solid #000;font-size:13px">
+<div style="display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #EDEDED"><b>NO BRAKES</b><span style="color:#333">시즌에 얽매이지 않고, 준비되면 바로 드롭합니다.</span></div>
+<div style="display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #EDEDED"><b>MADE IN SEOUL</b><span style="color:#333">모든 의류는 서울 창신동·성수동 공장에서 생산합니다.</span></div>
+<div style="display:grid;grid-template-columns:120px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid #EDEDED"><b>FOR THE SCENE</b><span style="color:#333">수익의 일부는 신인 아티스트 공연 지원에 사용됩니다.</span></div>
+</div>
+</section>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.faq }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="FAQ" style="padding:20px clamp(16px,3vw,32px) clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:40px;max-width:880px;width:100%;margin:0 auto">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap"><h1 style="margin:0;font-size:13px;font-weight:700;letter-spacing:.04em">FAQ</h1><span style="font-size:12px;color:#8A8A8A">고객센터 1588-0000 · 평일 09:00–19:00 · help@hitthegas.kr</span></div>
+<sc-for list="{{ faqGroups }}" as="g" hint-placeholder-count="3">
+<div style="display:flex;flex-direction:column">
+<span style="font-size:12px;font-weight:700;letter-spacing:.04em;padding-bottom:10px;border-bottom:1px solid #000">{{ g.title }}</span>
+<sc-for list="{{ g.items }}" as="q" hint-placeholder-count="3">
+<div style="border-bottom:1px solid #EDEDED">
+<button onClick="{{ q.toggle }}" style="width:100%;display:flex;justify-content:space-between;gap:16px;background:none;border:none;padding:16px 0;cursor:pointer;text-align:left;font-size:13px;color:#000" style-hover="color:#E5322D"><span>{{ q.q }}</span><span>{{ q.mark }}</span></button>
+<sc-if value="{{ q.open }}" hint-placeholder-val="{{ false }}"><p style="margin:0;padding:0 0 16px;font-size:13px;line-height:1.75;color:#555">{{ q.a }}</p></sc-if>
+</div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ is.account }}" hint-placeholder-val="{{ false }}">
+<div data-screen-label="Account" style="padding:clamp(32px,5vw,64px) clamp(16px,3vw,32px) clamp(56px,7vw,96px);display:flex;flex-direction:column;gap:28px;max-width:880px;width:100%;margin:0 auto">
+<sc-if value="{{ loggedOut }}" hint-placeholder-val="{{ true }}">
+<div style="max-width:380px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px">
+<h1 style="margin:0 0 16px;font-size:13px;font-weight:700;letter-spacing:.04em;text-align:center">LOGIN</h1>
+<input value="{{ login.email }}" onChange="{{ setLogin.email }}" type="email" placeholder="이메일" style="height:46px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:100%">
+<input value="{{ login.pw }}" onChange="{{ setLogin.pw }}" type="password" placeholder="비밀번호" style="height:46px;border:1px solid #D6D6D6;background:#fff;padding:0 12px;font-size:13px;border-radius:0;width:100%">
+<sc-if value="{{ hasLoginErr }}" hint-placeholder-val="{{ false }}"><span style="font-size:12px;color:#D0261F">{{ loginErr }}</span></sc-if>
+<button onClick="{{ doLogin }}" style="height:48px;border:none;background:#000;color:#fff;font-size:12px;font-weight:700;letter-spacing:.06em;cursor:pointer;margin-top:4px" style-hover="background:#E5322D">LOGIN</button>
+<button onClick="{{ kakaoLogin }}" style="height:48px;border:none;background:#FEE500;color:#191600;font-size:12px;font-weight:700;cursor:pointer">카카오로 시작하기</button>
+<button onClick="{{ naverLogin }}" style="height:48px;border:none;background:#03C75A;color:#fff;font-size:12px;font-weight:700;cursor:pointer">네이버로 시작하기</button>
+<span style="font-size:11px;color:#8A8A8A;line-height:1.6;text-align:center;margin-top:8px">이메일로 로그인하면 자동으로 가입되며, 신규 회원 10% 쿠폰이 지급됩니다.</span>
+</div>
+</sc-if>
+<sc-if value="{{ loggedIn }}" hint-placeholder-val="{{ false }}">
+<div style="display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:4px"><h1 style="margin:0;font-size:20px;font-weight:800;letter-spacing:-.02em">{{ user.name }}님</h1><span style="font-size:12px;color:#8A8A8A">{{ user.email }}</span></div>
+<button onClick="{{ logout }}" style="background:none;border:none;padding:0;font-size:12px;cursor:pointer;color:#000;text-decoration:underline;text-underline-offset:4px" style-hover="color:#E5322D">로그아웃</button>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #000;border-bottom:1px solid #EDEDED">
+<div style="padding:16px 0;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#8A8A8A">등급</span><span style="font-size:15px;font-weight:800">{{ tier }}</span></div>
+<div style="padding:16px 0;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#8A8A8A">주문</span><span style="font-size:15px;font-weight:800">{{ orderCount }}건</span></div>
+<div style="padding:16px 0;display:flex;flex-direction:column;gap:4px"><span style="font-size:11px;color:#8A8A8A">적립금</span><span style="font-size:15px;font-weight:800">{{ pointsTxt }}</span></div>
+</div>
+<div style="display:flex;flex-direction:column">
+<span style="font-size:12px;font-weight:700;letter-spacing:.04em;padding-bottom:10px;border-bottom:1px solid #000">ORDER HISTORY</span>
+<sc-if value="{{ noOrders }}" hint-placeholder-val="{{ false }}"><span style="padding:28px 0;font-size:13px;color:#8A8A8A">주문 내역이 없습니다.</span></sc-if>
+<sc-for list="{{ orderRows }}" as="o" hint-placeholder-count="2">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:6px 24px;padding:16px 0;border-bottom:1px solid #EDEDED;font-size:12px">
+<div style="display:flex;flex-direction:column;gap:3px"><span style="font-weight:700">{{ o.no }}</span><span style="color:#8A8A8A">{{ o.date }}</span></div>
+<span style="grid-column:span 2;line-height:1.5">{{ o.itemsTxt }}</span>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="font-weight:800">{{ o.totalTxt }}</span><span style="font-weight:700;color:{{ o.color }}">{{ o.status }}</span></div>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+</sc-if>
+
+</main>
+
+<footer style="border-top:1px solid #EDEDED;padding:clamp(32px,4vw,48px) clamp(16px,3vw,32px) 24px;display:flex;flex-direction:column;gap:28px;font-size:11px;line-height:1.8;color:#8A8A8A">
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:20px">
+<div style="display:flex;flex-direction:column"><b style="color:#000;font-size:12px;margin-bottom:4px">CUSTOMER SERVICE</b><span>1588-0000 · 평일 09:00–19:00</span><span>점심 12:00–13:00 · 주말/공휴일 휴무</span></div>
+<div style="display:flex;flex-direction:column"><b style="color:#000;font-size:12px;margin-bottom:4px">BANK INFO</b><span>토스뱅크 1002-7462-4299</span><span>예금주 (주)힛더가스</span></div>
+<div style="display:flex;flex-direction:column"><b style="color:#000;font-size:12px;margin-bottom:4px">SOCIAL</b><span>Instagram @hitthegas.official</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap">
+<span style="max-width:640px">(주)힛더가스 · 대표 김선행 · 사업자등록번호 000-00-00000 · 서울특별시 용산구</span>
+<span style="font-size:16px;font-weight:800;letter-spacing:-.07em;color:#000"><span style="word-spacing:-.03em">hit the gas</span><span style="display:inline-block;width:.19em;height:.19em;border-radius:50%;background:#E5322D;margin-left:.05em"></span></span>
+</div>
+</footer>
+</div>
+</sc-if>
+
+<sc-if value="{{ hasToast }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;right:16px;left:16px;bottom:16px;max-width:400px;margin-left:auto;z-index:90;background:#fff;border:1px solid #000;padding:14px;display:flex;flex-direction:column;gap:12px;box-shadow:0 10px 30px rgba(0,0,0,.12)">
+<div style="display:flex;flex-direction:column;gap:2px"><span style="font-size:12px;font-weight:700">장바구니에 담았습니다</span><span style="font-size:12px;color:#8A8A8A">{{ toast.name }} · {{ toast.opt }}</span></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px">
+<button onClick="{{ goCart }}" style="height:40px;border:1px solid #000;background:#fff;color:#000;font-size:12px;font-weight:700;cursor:pointer">CART</button>
+<button onClick="{{ goCheckout }}" style="height:40px;border:none;background:#000;color:#fff;font-size:12px;font-weight:700;cursor:pointer" style-hover="background:#E5322D">CHECKOUT</button>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ modalEasy }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px">
+<div style="width:100%;max-width:360px;background:#fff;display:flex;flex-direction:column">
+<div style="background:{{ easy.bg }};color:{{ easy.fg }};padding:16px 20px;font-size:15px;font-weight:800">{{ easy.label }}</div>
+<div style="padding:22px 20px;display:flex;flex-direction:column;gap:10px;font-size:13px">
+<div style="display:flex;justify-content:space-between"><span style="color:#8A8A8A">가맹점</span><span style="font-weight:700">HIT THE GAS</span></div>
+<div style="display:flex;justify-content:space-between;gap:12px"><span style="color:#8A8A8A">상품</span><span style="font-weight:700;text-align:right">{{ easy.summary }}</span></div>
+<div style="display:flex;justify-content:space-between;border-top:1px solid #EDEDED;padding-top:12px;font-size:17px;font-weight:800"><span>결제 금액</span><span>{{ totals.totalTxt }}</span></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 2fr">
+<button onClick="{{ closeModal }}" style="height:52px;border:none;background:#EBEAE8;font-size:13px;font-weight:700;cursor:pointer;color:#000">취소</button>
+<button onClick="{{ approve }}" style="height:52px;border:none;background:#000;color:#fff;font-size:13px;font-weight:700;cursor:pointer">결제 승인</button>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ modalProc }}" hint-placeholder-val="{{ false }}">
+<div style="position:fixed;inset:0;z-index:100;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;padding:16px;color:#000">
+<div style="display:flex;flex-direction:column;align-items:center;gap:14px">{{ spinner }}<span style="font-size:13px;font-weight:700">결제를 승인하고 있습니다</span><span style="font-size:12px;color:#8A8A8A">창을 닫지 말아 주세요</span></div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showNames&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Shop&quot;},&quot;quickAdd&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Shop&quot;},&quot;showTicker&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Header&quot;}}">
+class Component extends DCLogic {
+  CATS = [
+    { k: 'hoodie', en: 'HOODIE', ko: '후디' }, { k: 'tee', en: 'T-SHIRT', ko: '티셔츠' },
+    { k: 'cap', en: 'BALL CAP', ko: '볼캡' }, { k: 'beanie', en: 'BEANIE', ko: '비니' },
+    { k: 'muffler', en: 'MUFFLER', ko: '머플러' }, { k: 'crossbag', en: 'CROSS BAG', ko: '크로스백' },
+    { k: 'ecobag', en: 'ECO BAG', ko: '에코백' }, { k: 'phonecase', en: 'PHONE CASE', ko: '폰케이스' },
+    { k: 'keyring', en: 'KEYRING', ko: '키링' }, { k: 'sticker', en: 'STICKER', ko: '스티커' }
+  ];
+  GLYPH = { hoodie: 'hoodie', tee: 'tee', cap: 'cap', beanie: 'beanie', keyring: 'keyring', sticker: 'sticker', phonecase: 'case', ecobag: 'bag', crossbag: 'bag', muffler: 'muffler' };
+  SZ = { hoodie: ['S', 'M', 'L', 'XL'], tee: ['S', 'M', 'L', 'XL'], cap: ['FREE'], beanie: ['FREE'], muffler: ['ONE SIZE'], crossbag: ['ONE SIZE'], ecobag: ['ONE SIZE'], keyring: ['ONE SIZE'], sticker: ['ONE SIZE'], phonecase: ['iPhone 15', 'iPhone 16', 'iPhone 16 Pro', 'Galaxy S25'] };
+  SPEC = {
+    hoodie: '면 100% 헤비 기모 (480g/㎡) · 오버사이즈 핏 · 실크스크린 프린트 · 국내 생산',
+    tee: '면 100% 싱글 저지 (240g/㎡) · 세미 오버핏 · 바이오 워싱 · 국내 생산',
+    cap: '면 트윌 · 6패널 · 조절 가능 스트랩 · 3D 자수 로고',
+    beanie: '아크릴 100% · 더블 레이어 · 폴딩 가능 · 자수 로고',
+    muffler: '아크릴 울 혼방 자카드 · 180 × 28cm · 양끝 프린지',
+    crossbag: '나일론 립스탑 · 조절 가능 스트랩 · 메인 지퍼 + 전면 포켓',
+    ecobag: '캔버스 면 100% (16수) · 내부 포켓 · A4 수납 가능',
+    phonecase: '폴리카보네이트 하드 케이스 · 카메라 보호 턱 · 무선 충전 호환',
+    keyring: '아연 합금 / 에나멜 · 스테인리스 링 포함 · 참 3종 구성',
+    sticker: '방수 비닐 · UV 코팅 · 노트북/보드/헬멧 부착 가능'
+  };
+  P = [
+    { id: 'h01', img: 'hoodie_black', cat: 'hoodie', name: 'CORE LOGO HOODIE', ko: '코어 로고 후디', price: 89000, tag: '', colors: ['BLACK'], desc: '가슴에 작은 워드마크와 레드 닷만 올린 기본 후디. 480g 헤비 기모 원단으로 한겨울에도 단독 착용이 가능합니다.' },
+    { id: 'h02', img: 'hoodie_grey', cat: 'hoodie', name: 'ORBIT BACK PRINT HOODIE', ko: '오빗 백프린트 후디', price: 99000, tag: 'NEW', colors: ['HEATHER GREY'], desc: '등판 전면에 궤도 그래픽과 NO BRAKES. NO LIMITS. 슬로건을 프린트한 후디.' },
+    { id: 'h03', img: 'zip_hoodie', cat: 'hoodie', name: 'BOLT SLEEVE ZIP HOODIE', ko: '볼트 슬리브 집업 후디', price: 119000, tag: 'NEW', colors: ['WASHED BLACK'], desc: '양 소매에 번개 그래픽을 넣은 피그먼트 워싱 집업 후디. 투웨이 지퍼로 레이어링이 편합니다.' },
+    { id: 't01', img: 'tee_white', cat: 'tee', name: 'BLUR LOGO TEE', ko: '블러 로고 티셔츠', price: 45000, tag: 'NEW', colors: ['WHITE'], desc: '속도감을 표현한 모션 블러 로고 티셔츠. 헤비 코튼 세미 오버핏.' },
+    { id: 't02', img: 'tee_black', cat: 'tee', name: 'STAR FLASH TEE', ko: '스타 플래시 티셔츠', price: 45000, tag: '', colors: ['BLACK'], desc: '크롬 스타 플래시 그래픽과 워드마크를 올린 블랙 티셔츠.' },
+    { id: 'c01', img: 'cap_black', cat: 'cap', name: 'CORE LOGO CAP', ko: '코어 로고 볼캡', price: 42000, tag: '', colors: ['BLACK'], desc: '정면 워드마크 자수의 6패널 볼캡. 깊게 눌러쓰는 딥 핏입니다.' },
+    { id: 'c02', img: 'cap_red', cat: 'cap', name: 'H EMBLEM CAP', ko: 'H 엠블럼 볼캡', price: 45000, tag: 'NEW', colors: ['RED'], desc: '레이싱 엠블럼에서 영감을 받은 H 로고 자수 볼캡.' },
+    { id: 'b01', img: 'beanie', cat: 'beanie', name: 'CORE WATCH BEANIE', ko: '코어 워치 비니', price: 35000, tag: '', colors: ['BLACK'], desc: '짧게 접어 쓰는 워치캡 스타일 비니. 커프 중앙 워드마크 자수.' },
+    { id: 'm01', img: 'scarf', cat: 'muffler', name: 'BOLT JACQUARD MUFFLER', ko: '볼트 자카드 머플러', price: 49000, tag: 'NEW', colors: ['BLACK / WHITE'], desc: '번개 패턴과 워드마크를 짜 넣은 자카드 머플러. 경기장 머플러처럼 길게 둘러 연출하세요.' },
+    { id: 'x01', img: 'crossbag', cat: 'crossbag', name: 'NYLON CROSS BAG', ko: '나일론 크로스백', price: 59000, tag: 'NEW', colors: ['BLACK'], desc: '지갑, 폰, 이어폰이 들어가는 데일리 크로스백. 가벼운 나일론 립스탑 소재.' },
+    { id: 'e01', img: 'tote', cat: 'ecobag', name: 'ORBIT TOTE BAG', ko: '오빗 토트백', price: 32000, tag: '', colors: ['BLACK'], desc: '궤도 그래픽 프린트의 캔버스 토트백. A4와 노트북 수납이 가능합니다.' },
+    { id: 'p01', img: 'case_black', cat: 'phonecase', name: 'STAR FLASH PHONE CASE', ko: '스타 플래시 폰케이스', price: 35000, tag: '', colors: ['BLACK'], desc: '매트 블랙 위 스타 플래시 그래픽을 올린 하드 케이스.' },
+    { id: 'p02', img: 'case_clear', cat: 'phonecase', name: 'CLEAR GLOBE PHONE CASE', ko: '클리어 글로브 폰케이스', price: 32000, tag: '', colors: ['CLEAR'], desc: '워드마크와 글로브 아이콘을 인쇄한 투명 케이스. 황변 방지 코팅.' },
+    { id: 'k01', img: 'keyring', cat: 'keyring', name: 'BOLT CHARM KEYRING', ko: '볼트 참 키링', price: 22000, tag: 'NEW', colors: ['SILVER'], desc: '번개·태그·H 엠블럼 참 3종으로 구성된 메탈 키링.' },
+    { id: 's01', img: 'stickers', cat: 'sticker', name: 'LOGO STICKER PACK (6)', ko: '로고 스티커 팩 (6매)', price: 8000, tag: '', colors: ['MIXED'], desc: '워드마크, H 엠블럼, HTG, 글로브, 바코드 등 6종 구성 스티커 팩.' },
+    { id: 's02', img: 'giftbox', cat: 'sticker', name: 'LOGO GIFT BOX', ko: '로고 기프트 박스', price: 3000, tag: '', colors: ['BLACK'], desc: '선물 포장용 블랙 로고 박스. 주문 상품과 함께 담아 보내드립니다.' }
+  ];
+  METHODS = [
+    { k: 'card', label: '신용·체크카드', dot: '#111', type: 'card' },
+    { k: 'kakao', label: '카카오페이', dot: '#FEE500', type: 'easy', bg: '#FEE500', fg: '#191600' },
+    { k: 'naver', label: '네이버페이', dot: '#03C75A', type: 'easy', bg: '#03C75A', fg: '#fff' },
+    { k: 'toss', label: '토스페이', dot: '#0064FF', type: 'easy', bg: '#0064FF', fg: '#fff' },
+    { k: 'bank', label: '무통장입금', dot: '#8A8984', type: 'bank' }
+  ];
+  ACCT = { '토스뱅크': '1002-7462-4299' };
+  LOOKS = [['BASIC MOOD', ['h01', 'x01']], ['RACING HOODIE', ['h02', 'c02', 'x01']], ['MINIMAL TEE', ['t01', 'b01']], ['RACING TEE', ['t02', 'c01']], ['ZIP-UP STYLE', ['h03', 'x01']], ['ACCENT LOOK', ['m01', 'b01', 't01']], ['CASUAL FIT', ['h01', 'c02', 'k01']], ['STREET DAILY', ['h02', 'p02', 'x01']]];
+  COLLABS = [
+    { no: 'COLLAB 03', date: '2026.11', title: 'HTG × SEOULSIDE CREW', desc: '마포와 은평을 기반으로 활동하는 크루 SEOULSIDE와 함께한 캡슐 컬렉션. 크루의 첫 정규 앨범 발매에 맞춰 공연 머천다이즈로 시작해 정식 라인으로 출시했습니다.', ids: ['h02', 'c02'] },
+    { no: 'COLLAB 02', date: '2026.07', title: 'HTG × MOTOR CITY RECORDS', desc: '독립 레이블 MOTOR CITY RECORDS의 10주년을 기념한 스티커 세트. 레이블 소속 아티스트 8인의 로고를 한 장에 담았습니다.', ids: ['s01', 't02'] },
+    { no: 'COLLAB 01', date: '2026.03', title: 'HTG × BEAT DEALER', desc: '프로듀서 BEAT DEALER의 비트테이프 커버 아트를 폰케이스로 옮겼습니다. 작업실에 늘 들고 다니는 물건에서 출발한 협업.', ids: ['p01', 'k01'] }
+  ];
+  DROPS = [
+    { date: '12.12 FRI', title: 'DROP 02 — “NIGHT SHIFT”', desc: '후디 2종 · 비니 3종 · 키링 한정 수량 / 20:00 KST 온라인 단독', status: 'UPCOMING' },
+    { date: '11.21 FRI', title: 'DROP 01 — FW26 MAIN', desc: '후디 · 티셔츠 · 볼캡 · 에코백 메인 컬렉션', status: 'ON SALE' },
+    { date: '11.07 FRI', title: 'HTG × SEOULSIDE CREW', desc: '레드라인 헤비 후디 · RPM 워싱 볼캡', status: 'ON SALE' },
+    { date: '10.24 FRI', title: 'POP-UP STORE — 성수', desc: '성수동 연무장길 팝업 (10.24 – 11.02)', status: 'ENDED' }
+  ];
+  NOTICES = [
+    { t: '연말 택배 물량 증가에 따른 배송 지연 안내', d: '2026.12.01' },
+    { t: 'DROP 02 구매 수량 제한 안내 (1인 1개)', d: '2026.11.28' },
+    { t: '회원 등급 혜택 개편 안내', d: '2026.11.10' }
+  ];
+  FAQ = [
+    { title: '주문 · 결제', items: [
+      ['어떤 결제 수단을 사용할 수 있나요?', '신용·체크카드, 카카오페이, 네이버페이, 토스페이, 무통장입금을 지원합니다. 카드 결제는 3개월 무이자 할부가 가능합니다.'],
+      ['무통장입금은 언제까지 입금해야 하나요?', '주문 후 24시간 이내에 입금해 주셔야 하며, 기한 내 미입금 시 주문은 자동 취소됩니다.'],
+      ['드롭 상품도 장바구니에 담아둘 수 있나요?', '드롭 상품은 장바구니에 담아도 재고가 확보되지 않습니다. 결제 완료 순으로 주문이 확정됩니다.']] },
+    { title: '배송', items: [
+      ['배송은 얼마나 걸리나요?', '평일 15시 이전 결제 완료 건은 당일 출고되며, 출고 후 1–2영업일 내 도착합니다. 제주·도서산간은 1–2일 추가됩니다.'],
+      ['배송비는 얼마인가요?', '₩70,000 이상 구매 시 무료이며, 미만일 경우 ₩3,000이 부과됩니다.'],
+      ['해외 배송도 가능한가요?', '현재는 국내 배송만 가능합니다. 해외 배송은 2027년 상반기 오픈 예정입니다.']] },
+    { title: '교환 · 반품', items: [
+      ['교환·반품 기간은 어떻게 되나요?', '상품 수령 후 7일 이내, 택이 제거되지 않은 미착용 상품에 한해 가능합니다.'],
+      ['교환·반품 배송비는 누가 부담하나요?', '단순 변심의 경우 왕복 ₩6,000이 부과되며, 불량·오배송은 전액 저희가 부담합니다.'],
+      ['스티커, 키링도 반품 가능한가요?', '스티커는 위생 및 특성상 개봉 후 반품이 불가합니다. 키링은 미개봉 상태에서 가능합니다.']] }
+  ];
+
+  state = {
+    route: '', cart: [], orders: [], user: null, toast: null, sel: {}, sort: 'new',
+    form: { name: '', phone: '', email: '', zip: '', addr1: '', addr2: '', memo: '', cardNo: '', cardExp: '', cardCvc: '', install: '일시불', bank: '토스뱅크', depositor: '', agree: false },
+    method: 'card', errors: [], modal: null, faq: '', login: { email: '', pw: '' }, loginErr: '', now: Date.now(), lastNo: null
+  };
+
+  componentDidMount() {
+    const ld = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch (e) { return d; } };
+    const user = ld('htg_user', null);
+    this.setState({ cart: ld('htg_cart', []), orders: ld('htg_orders', []), user, route: this.hash() });
+    if (user) this.prefill(user);
+    this.onHash = () => { this.setState({ route: this.hash(), errors: [] }); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', this.onHash);
+    this.tick = setInterval(() => { if (!this.hash()) this.setState({ now: Date.now() }); }, 1000);
+  }
+  componentWillUnmount() { this.stopGame(); window.removeEventListener('hashchange', this.onHash); clearInterval(this.tick); clearTimeout(this.tt); clearTimeout(this.pt); }
+  hash() { return (location.hash || '').replace(/^#\/?/, ''); }
+  go(p) { if (this.hash() === p) { window.scrollTo(0, 0); this.setState({ route: p }); return; } location.hash = '#/' + p; }
+  save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  setCart(c) { this.setState({ cart: c }); this.save('htg_cart', c); }
+  won(n) { return '₩' + n.toLocaleString('ko-KR'); }
+  prod(id) { return this.P.find(p => p.id === id); }
+  prefill(u) { this.setState(s => ({ form: { ...s.form, name: s.form.name || u.name, email: s.form.email || u.email } })); }
+
+  add(p, color, size, qty, toast = true) {
+    const key = p.id + '|' + color + '|' + size;
+    const c = [...this.state.cart];
+    const i = c.findIndex(x => x.key === key);
+    if (i >= 0) c[i] = { ...c[i], qty: c[i].qty + qty }; else c.push({ key, id: p.id, color, size, qty });
+    this.setCart(c);
+    if (toast) {
+      clearTimeout(this.tt);
+      this.setState({ toast: { name: p.name, opt: color + ' / ' + size + ' × ' + qty } });
+      this.tt = setTimeout(() => this.setState({ toast: null }), 4500);
+    }
+  }
+  totals() {
+    const sub = this.state.cart.reduce((a, c) => a + this.prod(c.id).price * c.qty, 0);
+    const ship = sub === 0 || sub >= 70000 ? 0 : 3000;
+    return { sub, ship, total: sub + ship };
+  }
+  card(p) {
+    const cat = this.CATS.find(c => c.k === p.cat);
+    return {
+      ...p, src: 'products/' + p.img + '.jpg', glyph: this.GLYPH[p.cat], priceTxt: this.won(p.price), code: 'HTG-' + p.id.toUpperCase(), slot: 'p-' + p.id, catEn: cat.en,
+      hasTag: !!p.tag, tagBg: p.tag === 'COLLAB' ? '#E5322D' : '#111',
+      go: () => this.go('product/' + p.id),
+      quick: (e) => { if (e) e.stopPropagation(); this.add(p, p.colors[0], this.SZ[p.cat][0], 1); }
+    };
+  }
+  validate() {
+    const f = this.state.form, m = this.state.method, e = [];
+    if (!f.name.trim()) e.push('주문자 이름을 입력해 주세요.');
+    if (f.phone.replace(/\D/g, '').length < 10) e.push('연락처를 정확히 입력해 주세요.');
+    if (!/^\S+@\S+\.\S+$/.test(f.email)) e.push('이메일 형식을 확인해 주세요.');
+    if (!f.addr1.trim()) e.push('배송 주소를 입력해 주세요.');
+    if (m === 'card') {
+      if (f.cardNo.replace(/\D/g, '').length < 15) e.push('카드 번호를 확인해 주세요.');
+      if (!/^(0[1-9]|1[0-2])\/\d{2}$/.test(f.cardExp)) e.push('유효기간을 MM/YY 형식으로 입력해 주세요.');
+      if (f.cardCvc.length < 3) e.push('CVC 3자리를 입력해 주세요.');
+    }
+    if (m === 'bank') {
+      if (!f.bank) e.push('입금 은행을 선택해 주세요.');
+      if (!f.depositor.trim()) e.push('입금자명을 입력해 주세요.');
+    }
+    if (!f.agree) e.push('결제 진행에 동의해 주세요.');
+    return e;
+  }
+  pay() {
+    const e = this.validate();
+    this.setState({ errors: e });
+    if (e.length) return;
+    const m = this.METHODS.find(x => x.k === this.state.method);
+    if (m.type === 'easy') this.setState({ modal: 'easy' }); else this.process();
+  }
+  process() { this.setState({ modal: 'proc' }); clearTimeout(this.pt); this.pt = setTimeout(() => this.finish(), 1600); }
+  finish() {
+    const s = this.state, t = this.totals(), d = new Date();
+    const items = s.cart.map(c => { const p = this.prod(c.id); return { name: p.name, opt: c.color + ' / ' + c.size, qty: c.qty }; });
+    const pad = n => String(n).padStart(2, '0');
+    const no = 'HTG' + String(d.getFullYear()).slice(2) + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
+    const m = this.METHODS.find(x => x.k === s.method);
+    const isBank = s.method === 'bank';
+    const o = {
+      no, date: d.toLocaleString('ko-KR'), items, total: t.total,
+      method: m.label + (s.method === 'card' ? ' (' + s.form.install + ', **** ' + s.form.cardNo.replace(/\D/g, '').slice(-4) + ')' : ''),
+      isBank, bank: isBank ? s.form.bank + ' ' + this.ACCT[s.form.bank] + ' (주)힛더가스 · 입금자 ' + s.form.depositor : '',
+      status: isBank ? '입금 대기' : '결제 완료', name: s.form.name,
+      addr: (s.form.zip ? '(' + s.form.zip + ') ' : '') + s.form.addr1 + ' ' + s.form.addr2
+    };
+    const orders = [o, ...s.orders];
+    this.save('htg_orders', orders);
+    this.setCart([]);
+    this.setState({ orders, modal: null, lastNo: no, toast: null, form: { ...s.form, cardNo: '', cardExp: '', cardCvc: '', agree: false } });
+    this.go('complete');
+  }
+  findAddr() {
+    const run = () => {
+      try {
+        new window.daum.Postcode({ oncomplete: d => this.setState(s => ({ form: { ...s.form, zip: d.zonecode, addr1: d.roadAddress || d.jibunAddress } })) }).open();
+      } catch (e) { this.setState({ errors: ['주소 검색 창을 열 수 없습니다. 주소를 직접 입력해 주세요.'] }); }
+    };
+    if (window.daum && window.daum.Postcode) return run();
+    const sc = document.createElement('script');
+    sc.src = 'https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js';
+    sc.onload = run;
+    sc.onerror = () => this.setState({ errors: ['주소 검색을 불러오지 못했습니다. 주소를 직접 입력해 주세요.'] });
+    document.head.appendChild(sc);
+  }
+  doLogin(provider) {
+    let u;
+    if (provider) u = { name: provider === 'kakao' ? '카카오 회원' : '네이버 회원', email: provider + '_user@hitthegas.kr' };
+    else {
+      const { email, pw } = this.state.login;
+      if (!/^\S+@\S+\.\S+$/.test(email)) return this.setState({ loginErr: '이메일 형식을 확인해 주세요.' });
+      if (pw.length < 4) return this.setState({ loginErr: '비밀번호는 4자 이상 입력해 주세요.' });
+      u = { name: email.split('@')[0], email };
+    }
+    this.save('htg_user', u);
+    this.setState({ user: u, loginErr: '', login: { email: '', pw: '' } });
+    this.prefill(u);
+  }
+
+  stopGame() { clearInterval(this.gt); clearTimeout(this.mt); }
+  startGame() {
+    this.stopGame();
+    this.setState(s => ({ game: { ...s.game, run: true, score: 0, time: 30, active: -1, hit: -1 } }));
+    const pop = () => {
+      const g = this.state.game; if (!g.run) return;
+      let n; do { n = Math.floor(Math.random() * 9); } while (n === g.active);
+      this.prevA = g.active; this.prevT = Date.now();
+      this.setState({ game: { ...g, active: n, hit: -1 } });
+      this.mt = setTimeout(pop, Math.max(1000, 1600 - g.score * 15));
+    };
+    this.mt = setTimeout(pop, 400);
+    this.gt = setInterval(() => {
+      const g = this.state.game; const t = g.time - 1;
+      if (t <= 0) {
+        this.stopGame();
+        const best = Math.max(g.best || 0, g.score);
+        this.save('htg_game_best', best);
+        this.setState({ game: { ...g, time: 0, run: false, active: -1, best, done: true } });
+      } else this.setState({ game: { ...g, time: t } });
+    }, 1000);
+  }
+  whack(i) {
+    const g = this.state.game; if (!g.run || (g.active !== i && !(this.prevA === i && Date.now() - this.prevT < 350))) return;
+    clearTimeout(this.mt);
+    this.setState({ game: { ...g, score: g.score + 1, active: -1, hit: i } });
+    this.mt = setTimeout(() => { const gg = this.state.game; if (!gg.run) return; let n; do { n = Math.floor(Math.random() * 9); } while (n === i); this.setState({ game: { ...gg, active: n, hit: -1 } }); const loop = () => { const g2 = this.state.game; if (!g2.run) return; let m; do { m = Math.floor(Math.random() * 9); } while (m === g2.active); this.setState({ game: { ...g2, active: m, hit: -1 } }); this.mt = setTimeout(loop, Math.max(1000, 1600 - g2.score * 15)); }; this.mt = setTimeout(loop, Math.max(1000, 1600 - gg.score * 15)); }, 220);
+  }
+  gameVals(s) {
+    const g = s.game || {};
+    const reset = () => { this.stopGame(); this.setState(st => ({ pick: null, hov: null, tourOpen: false, game: { ...st.game, open: false, run: false, active: -1 } })); };
+    const SC = { 'sold out': '#AAAAAA', 'now open': '#E5322D', 'soon': '#000' };
+    return {
+      gameOpen: !!g.open && !s.tourOpen, homeReset: reset, tourOpen: !!s.tourOpen,
+      tour: [
+        ['stop 01 · 10:00', 'seongsu', '연무장길 편집숍과 카페 골목에서 하루를 시작합니다. 아침 공기가 차가우니 머리부터 따뜻하게.', 'b01'],
+        ['stop 02 · 12:30', 'ikseon-dong', '100년 된 한옥 골목 사이로 늘어선 식당에서 점심. 좁은 골목 바람이 매서워 머플러 하나면 든든합니다.', 'm01'],
+        ['stop 03 · 15:00', 'euljiro', '인쇄 골목과 공구 상가 사이에 숨은 바와 레코드숍. 걸을 일이 많으니 가볍게 메는 가방이 좋습니다.', 'x01'],
+        ['stop 04 · 18:00', 'hongdae', '버스킹과 클럽, 레코드숍이 모인 서울 힙합의 출발점. 사진 찍을 일이 많은 곳, 폰은 단단하게.', 'p01'],
+        ['stop 05 · 20:30', 'banpo hangang', '반포대교 달빛무지개분수와 한강 야경. 강바람이 세니 두툼한 후디 한 벌은 필수입니다.', 'h01'],
+        ['stop 06 · 22:00', 'namsan · yongsan', '남산에서 내려다보는 서울 야경으로 마무리. 용산 HTG 쇼룸에 들러 스티커 한 장 챙겨 가세요.', 's01']
+      ].map(([day, place, note, id], i) => { const p = this.prod(id); const F = ['Snowy_shopping_street_in_Seongsu-dong.jpg', 'Ikseon-dong_익선동_October_1_2020_5.jpg', 'Night_of_Euljiro_Alley.jpg', 'Hongdae_Party_District_at_Night,_Seoul.jpg', 'Banpo_Bridge_Moonlight_Rainbow_Fountain_at_night_-_2023-08-14.jpg', 'Seoul_Night_Skyline_2022.jpg']; return { day, place, note, photo: 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encodeURIComponent(F[i]) + '?width=800', slot: 'trip-day0' + (i + 1), ph: place, src: 'products/' + p.img + '.jpg', item: p.name.toLowerCase(), go: () => this.setState({ tourOpen: false, pick: id }) }; }),
+      openTour: () => { this.stopGame(); this.setState(st => ({ pick: null, hov: null, tourOpen: true, game: { ...(st.game || {}), open: false, run: false } })); window.scrollTo(0, 0); },
+      openGame: () => { this.stopGame(); this.setState({ tourOpen: false }); let best = 0; try { best = JSON.parse(localStorage.getItem('htg_game_best')) || 0; } catch (e) {} this.setState({ pick: null, hov: null, game: { open: true, run: false, score: 0, time: 30, active: -1, hit: -1, best, done: false } }); window.scrollTo(0, 0); },
+      g: {
+        score: g.score || 0, time: g.time ?? 30, best: g.best || 0,
+        msg: g.run ? '로고를 잡아라!' : g.done ? 'time up — ' + (g.score || 0) + '점' + ((g.score || 0) >= (g.best || 0) && g.score > 0 ? ' · new best!' : '') : '30초 동안 튀어나오는 로고를 최대한 많이 클릭하세요',
+        startLabel: g.run ? 'restart' : g.done ? 'play again' : 'start',
+        start: () => this.startGame(),
+        holes: Array.from({ length: 9 }, (_, i) => {
+          const up = g.active === i, hit = g.hit === i;
+          return {
+            rim: hit ? '#E5322D' : '#B9B7B1',
+            tf: up ? 'translateY(-45%) scale(1.05)' : hit ? 'translateY(10%) scale(1.2,.5)' : 'translateY(125%) scale(.8)',
+            tr: up ? 'transform .6s cubic-bezier(.2,2.1,.45,1)' : hit ? 'transform .14s ease-out' : 'transform .28s cubic-bezier(.5,0,.9,.4)',
+            plusOp: hit ? 1 : 0, plusTf: hit ? 'translateY(-10px)' : 'translateY(6px)',
+            hit: () => this.whack(i)
+          };
+        })
+      }
+    };
+  }
+  homePick(s) {
+    const p = s.pick ? this.prod(s.pick) : null;
+    const gv = this.gameVals(s);
+    if (!p) return { ...gv, hasPick: false, noPick: !gv.gameOpen && !gv.tourOpen, hp: {} };
+    const order = this.CATS.flatMap(c => this.P.filter(x => x.cat === c.k));
+    const sizes = this.SZ[p.cat];
+    const sel = s.sel.pid === p.id ? s.sel : { pid: p.id, color: p.colors[0], size: sizes[0], qty: 1 };
+    const cat = this.CATS.find(c => c.k === p.cat);
+    const nx = order[(order.findIndex(x => x.id === p.id) + 1) % order.length];
+    return {
+      ...gv, gameOpen: false, tourOpen: false, hasPick: true, noPick: false,
+      hp: {
+        src: 'products/' + p.img + '.jpg', name: p.name, title: p.name.toLowerCase().replace(/(^|\s)\S/g, m => m.toUpperCase()), color: sel.color.toLowerCase().replace(/(^|\s)\S/g, m => m.toUpperCase()),
+        desc: p.desc, priceTxt: this.won(p.price),
+        thumbs: this.P.filter(x => x.cat === p.cat).map(x => ({ src: 'products/' + x.img + '.jpg', name: x.name, bd: x.id === p.id ? '#000' : 'transparent', pick: () => this.setState({ pick: x.id }) })),
+        hasSizes: sizes.length > 1,
+        sizes: sizes.map(v => ({ label: v, bd: sel.size === v ? '#000' : '#D6D6D6', pick: () => this.setState({ sel: { ...sel, size: v } }) })),
+        nextLabel: 'next ' + (nx.cat === p.cat ? cat.en.toLowerCase() : this.CATS.find(c => c.k === nx.cat).en.toLowerCase()),
+        next: () => this.setState({ pick: nx.id }),
+        add: () => this.add(p, sel.color, sel.size, 1),
+        back: () => this.setState({ pick: null, hov: null })
+      }
+    };
+  }
+  renderVals() {
+    const s = this.state;
+    const parts = s.route.split('/');
+    let page = parts[0] || 'home';
+    const pdP = page === 'product' ? this.prod(parts[1]) : null;
+    if (page === 'product' && !pdP) page = 'shop';
+    const pages = ['home', 'shop', 'product', 'cart', 'checkout', 'complete', 'lookbook', 'collab', 'news', 'about', 'faq', 'account'];
+    if (!pages.includes(page)) page = 'home';
+    const is = {}; pages.forEach(p => is[p] = p === page);
+
+    const navDefs = [['SHOP', 'shop'], ['LOOKBOOK', 'lookbook'], ['COLLAB', 'collab'], ['DROPS', 'news'], ['ABOUT', 'about'], ['FAQ', 'faq']];
+    const activeNav = page === 'product' ? 'shop' : page;
+    const nav = navDefs.map(([label, path]) => ({ label, go: () => this.go(path), line: activeNav === path ? '#111' : 'transparent', ul: activeNav === path ? 'underline' : 'none', color: activeNav === path ? '#000' : '#8A8A8A' }));
+
+    const cartCount = s.cart.reduce((a, c) => a + c.qty, 0);
+    const t = this.totals();
+    const totals = {
+      subTxt: this.won(t.sub), shipTxt: t.ship ? this.won(t.ship) : '무료', totalTxt: this.won(t.total),
+      freeMsg: t.sub >= 70000 ? '무료배송이 적용되었습니다.' : this.won(70000 - t.sub) + ' 더 담으면 무료배송'
+    };
+    const cartItems = s.cart.map(c => {
+      const p = this.prod(c.id);
+      const upd = q => this.setCart(q <= 0 ? s.cart.filter(x => x.key !== c.key) : s.cart.map(x => x.key === c.key ? { ...x, qty: q } : x));
+      return {
+        name: p.name, src: 'products/' + p.img + '.jpg', glyph: this.GLYPH[p.cat], opt: c.color + ' / ' + c.size, qty: c.qty, lineTxt: this.won(p.price * c.qty), slot: 'p-' + p.id, code: 'HTG-' + p.id.toUpperCase(),
+        go: () => this.go('product/' + p.id), inc: () => upd(c.qty + 1), dec: () => upd(c.qty - 1), remove: () => upd(0)
+      };
+    });
+
+    // countdown
+    const diff = Math.max(0, Date.parse('2026-12-12T20:00:00+09:00') - s.now);
+    const p2 = n => String(n).padStart(2, '0');
+    const countdown = [
+      { v: p2(Math.floor(diff / 864e5)), l: 'DAYS' }, { v: p2(Math.floor(diff / 36e5) % 24), l: 'HRS' },
+      { v: p2(Math.floor(diff / 6e4) % 60), l: 'MIN' }, { v: p2(Math.floor(diff / 1e3) % 60), l: 'SEC' }
+    ];
+
+    // shop
+    const catKey = page === 'shop' ? parts[1] : null;
+    const cat = this.CATS.find(c => c.k === catKey);
+    let list = this.P.filter(p => !cat || p.cat === cat.k);
+    if (s.sort === 'low') list = [...list].sort((a, b) => a.price - b.price);
+    if (s.sort === 'high') list = [...list].sort((a, b) => b.price - a.price);
+    if (s.sort === 'name') list = [...list].sort((a, b) => a.name.localeCompare(b.name));
+    const chip = (label, k, count, en) => ({ label, en: en || label, count, go: () => this.go(k ? 'shop/' + k : 'shop'), bg: (cat ? cat.k : null) === k ? '#111' : 'transparent', fg: (cat ? cat.k : null) === k ? '#F1F0EC' : '#111', tc: (cat ? cat.k : null) === k ? '#000' : '#8A8A8A', ul: (cat ? cat.k : null) === k ? 'underline' : 'none' });
+    const shop = {
+      crumb: cat ? 'SHOP / ' + cat.en : 'SHOP / ALL', title: cat ? cat.en : 'All Products', sub: cat ? cat.ko + ' · ' + list.length + '개 상품' : '전체 ' + list.length + '개 상품',
+      chips: [chip('ALL', null, this.P.length), ...this.CATS.map(c => chip(c.ko, c.k, this.P.filter(p => p.cat === c.k).length, c.en))],
+      items: list.map(p => this.card(p))
+    };
+
+    // product detail
+    let pd = {};
+    if (pdP) {
+      const sizes = this.SZ[pdP.cat];
+      const sel = s.sel.pid === pdP.id ? s.sel : { pid: pdP.id, color: pdP.colors[0], size: sizes[0], qty: 1 };
+      const setSel = o => this.setState({ sel: { ...sel, ...o } });
+      const opt = (arr, key) => arr.map(v => ({ label: v, pick: () => setSel({ [key]: v }), bg: sel[key] === v ? '#111' : 'transparent', fg: sel[key] === v ? '#F1F0EC' : '#111', bd: sel[key] === v ? '#000' : '#D6D6D6' }));
+      const related = [...this.P.filter(p => p.cat === pdP.cat && p.id !== pdP.id), ...this.P.filter(p => p.cat !== pdP.cat && p.tag === 'BEST').slice(0, 2)].slice(0, 4);
+      pd = {
+        ...this.card(pdP), slot2: 'p-' + pdP.id + '-2', slot3: 'p-' + pdP.id + '-3', spec: this.SPEC[pdP.cat],
+        goCat: () => this.go('shop/' + pdP.cat),
+        color: sel.color, size: sel.size, qty: sel.qty, sizeLabel: pdP.cat === 'phonecase' ? 'MODEL' : 'SIZE',
+        colors: opt(pdP.colors, 'color'), sizes: opt(sizes, 'size'),
+        totalTxt: this.won(pdP.price * sel.qty),
+        inc: () => setSel({ qty: Math.min(10, sel.qty + 1) }), dec: () => setSel({ qty: Math.max(1, sel.qty - 1) }),
+        add: () => this.add(pdP, sel.color, sel.size, sel.qty),
+        buy: () => { this.add(pdP, sel.color, sel.size, sel.qty, false); this.go('checkout'); },
+        related: related.map(p => this.card(p))
+      };
+    }
+
+    const set = {};
+    Object.keys(s.form).forEach(k => {
+      set[k] = e => {
+        let v = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
+        if (k === 'cardNo') v = v.replace(/\D/g, '').slice(0, 16).replace(/(\d{4})(?=\d)/g, '$1 ');
+        if (k === 'cardExp') { v = v.replace(/\D/g, '').slice(0, 4); if (v.length > 2) v = v.slice(0, 2) + '/' + v.slice(2); }
+        if (k === 'cardCvc') v = v.replace(/\D/g, '').slice(0, 3);
+        if (k === 'phone') { v = v.replace(/\D/g, '').slice(0, 11); if (v.length > 7) v = v.slice(0, 3) + '-' + v.slice(3, v.length - 4) + '-' + v.slice(-4); else if (v.length > 3) v = v.slice(0, 3) + '-' + v.slice(3); }
+        this.setState(st => ({ form: { ...st.form, [k]: v } }));
+      };
+    });
+    const curM = this.METHODS.find(x => x.k === s.method);
+    const methods = this.METHODS.map(m => ({ label: m.label, dot: m.dot, pick: () => this.setState({ method: m.k, errors: [] }), bg: m.k === s.method ? '#111' : 'transparent', bd: m.k === s.method ? '#000' : '#D6D6D6', fg: m.k === s.method ? '#F1F0EC' : '#111' }));
+
+    const fmtOrder = o => ({ ...o, totalTxt: this.won(o.total), itemsTxt: o.items.map(i => i.name + ' (' + i.opt + ') × ' + i.qty).join(', '), color: o.status === '입금 대기' ? '#C42620' : '#111' });
+    const doneRaw = s.orders.find(o => o.no === s.lastNo) || s.orders[0];
+    const totalSpent = s.orders.reduce((a, o) => a + o.total, 0);
+
+    const lp = id => { const p = this.card(this.prod(id)); return { name: p.name, priceTxt: p.priceTxt, go: p.go, quick: p.quick }; };
+
+    return {
+      is, nav, cartCount, shopLike: page === 'shop',
+      ...this.homePick(s), notHome: page !== 'home',
+      clock: (() => { const d = new Date(s.now + 9 * 36e5); const p = n => String(n).padStart(2, '0'); let hr = d.getUTCHours(); const ap = hr < 12 ? 'am' : 'pm'; hr = hr % 12 || 12; return p(d.getUTCMonth() + 1) + '/' + p(d.getUTCDate()) + '/' + d.getUTCFullYear() + ' ' + p(hr) + ':' + p(d.getUTCMinutes()) + ap + ' SEOUL'; })(),
+      slices: this.CATS.flatMap(c => this.P.filter(p => p.cat === c.k)).map((p, i) => ({ src: 'products/' + p.img + '.jpg', isNew: p.tag === 'NEW', label: p.name, go: () => { this.stopGame(); this.setState(st => ({ pick: p.id, hov: null, game: { ...(st.game || {}), open: false, run: false } })); window.scrollTo(0, 0); }, enter: () => this.setState({ hov: i }), leave: () => this.setState({ hov: null }) })),
+      caption: (() => { const list = this.CATS.flatMap(c => this.P.filter(p => p.cat === c.k)); const p = s.hov != null ? list[s.hov] : null; return p ? this.CATS.find(c => c.k === p.cat).en.toLowerCase() + ' — ' + p.name.toLowerCase() + ' →' : 'fall/winter 2026 — select a piece'; })(), showNames: this.props.showNames ?? true,
+      countdownTxt: countdown.map(c => c.v).join(':'), totals, cartItems, countdown, shop, pd,
+      cartEmpty: s.cart.length === 0, cartHas: s.cart.length > 0,
+      showTicker: this.props.showTicker ?? true,
+      heroDark: (this.props.heroStyle ?? 'dark') === 'dark', heroLight: (this.props.heroStyle ?? 'dark') === 'light',
+      quickAdd: this.props.quickAdd ?? true,
+      accountLabel: s.user ? 'MY PAGE' : 'LOGIN',
+      goHome: () => this.go(''), goShop: () => this.go('shop'), goCart: () => { this.setState({ toast: null }); this.go('cart'); },
+      goCheckout: () => { this.setState({ toast: null }); this.go('checkout'); }, goAccount: () => this.go('account'),
+      goLookbook: () => this.go('lookbook'), goCollab: () => this.go('collab'), goNews: () => this.go('news'), goAbout: () => this.go('about'), goFaq: () => this.go('faq'), accountLower: s.user ? 'my page' : 'login',
+      newArrivals: this.P.filter(p => p.tag === 'NEW' || p.tag === 'COLLAB').slice(0, 8).map(p => this.card(p)),
+      catRows: this.CATS.map((c, i) => ({ ...c, no: p2(i + 1), count: this.P.filter(p => p.cat === c.k).length + ' ITEMS', go: () => this.go('shop/' + c.k) })),
+      sort: s.sort, setSort: e => this.setState({ sort: e.target.value }),
+      form: s.form, set, methods, methodLabel: curM.label,
+      mIs: { card: curM.type === 'card', easy: curM.type === 'easy', bank: curM.type === 'bank' },
+      loginHint: s.user ? s.user.email + ' 로그인됨' : '비회원 주문 가능',
+      findAddr: () => this.findAddr(),
+      errors: s.errors, hasErrors: s.errors.length > 0, pay: () => this.pay(),
+      modalEasy: s.modal === 'easy', modalProc: s.modal === 'proc',
+      easy: { label: curM.label, bg: curM.bg || '#111', fg: curM.fg || '#fff', summary: (cartItems[0] ? cartItems[0].name : '') + (cartItems.length > 1 ? ' 외 ' + (cartItems.length - 1) + '건' : '') },
+      closeModal: () => this.setState({ modal: null }), approve: () => this.process(),
+      spinner: React.createElement('div', { style: { width: 40, height: 40, border: '2px solid #E5E5E5', borderTopColor: '#000', borderRadius: '50%', animation: 'htgspin .8s linear infinite' } }, React.createElement('style', null, '@keyframes htgspin{to{transform:rotate(360deg)}}')),
+      hasDone: !!doneRaw, noDone: !doneRaw, done: doneRaw ? fmtOrder(doneRaw) : {},
+      hasToast: !!s.toast, toast: s.toast || {},
+      looks: this.LOOKS.map(([title, ids], i) => ({ no: p2(i + 1) + '.', title, src: 'lookbook/look' + p2(i + 1) + '.jpg', items: ids.map(lp) })),
+      collabs: this.COLLABS.map((c, i) => ({ ...c, slot: 'collab-' + (i + 1), items: c.ids.map(lp) })),
+      drops: this.DROPS.map(d => ({ ...d, bg: d.status === 'UPCOMING' ? '#E5322D' : d.status === 'ON SALE' ? '#111' : 'transparent', fg: d.status === 'ENDED' ? '#6B6A66' : '#F1F0EC', sc: d.status === 'UPCOMING' ? '#E5322D' : d.status === 'ON SALE' ? '#000' : '#AAAAAA' })),
+      notices: this.NOTICES,
+      faqGroups: this.FAQ.map((g, gi) => ({ title: g.title, items: g.items.map(([q, a], qi) => { const id = gi + '-' + qi; const open = s.faq === id; return { q, a, open, mark: open ? '−' : '+', toggle: () => this.setState({ faq: open ? '' : id }) }; }) })),
+      loggedIn: !!s.user, loggedOut: !s.user, user: s.user || {},
+      login: s.login, setLogin: { email: e => this.setState({ login: { ...s.login, email: e.target.value } }), pw: e => this.setState({ login: { ...s.login, pw: e.target.value } }) },
+      loginErr: s.loginErr, hasLoginErr: !!s.loginErr,
+      doLogin: () => this.doLogin(), kakaoLogin: () => this.doLogin('kakao'), naverLogin: () => this.doLogin('naver'),
+      logout: () => { try { localStorage.removeItem('htg_user'); } catch (e) {} this.setState({ user: null }); },
+      orderRows: s.orders.map(fmtOrder), orderCount: s.orders.length, noOrders: s.orders.length === 0,
+      tier: totalSpent >= 300000 ? 'BLACK' : totalSpent >= 100000 ? 'RED' : 'BASIC', pointsTxt: this.won(Math.floor(totalSpent * 0.02))
+    };
+  }
+}
+</script>
+</body>
+</html>
